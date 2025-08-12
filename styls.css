@@ -1,0 +1,41 @@
+/* Universal Image Class */
+.custom-img {
+  border-radius: 1rem;          /* rounded corners */
+  box-shadow: 0 4px 20px rgba(0, 255, 150, 0.2); /* subtle green glow */
+  transition: all 0.3s ease;
+  object-fit: cover;            /* crop/fit nicely */
+  max-width: 50%;              /* responsive */
+  height: auto;
+}
+
+/* Hover effect */
+.custom-img:hover {
+  transform: scale(1.03);       /* slight zoom on hover */
+  box-shadow: 0 6px 30px rgba(0, 255, 150, 0.4);
+}
+
+/* Optional Glass Effect Image */
+.glass-img {
+  backdrop-filter: blur(4px);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Mobile tweaks */
+@media (max-width: 768px) {
+  .custom-img {
+    border-radius: 0.75rem;
+  }
+}
+
+
+
+  .banner-img {
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.4s ease-in-out;
+  }
+
+  #communitySlider img:hover {
+    transform: scale(1.02);
+  }

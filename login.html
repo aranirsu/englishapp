@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | Alon Talk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <style>
+    body {
+      background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .active-tab {
+      border-bottom: 2px solid #22c55e;
+    }
+    .tab-btn:hover {
+      color: #22c55e;
+    }
+  </style>
+</head>
+<body class="text-white">
+
+  <main class="min-h-screen flex items-center justify-center px-4">
+  <div class="max-w-xl w-full bg-white/5 glass rounded-xl p-8 shadow-2xl" data-aos="zoom-in">
+
+    <!-- Website Logo -->
+    <div class="flex justify-center mb-6">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/AlonTalk_Logo.png/600px-AlonTalk_Logo.png" alt="Alon Talk Logo" class="h-14" />
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex justify-center mb-8 border-b border-gray-600">
+      <button id="loginTab" class="px-6 py-2 tab-btn active-tab text-green-400 font-semibold">Login</button>
+      <button id="registerTab" class="px-6 py-2 tab-btn text-white font-semibold">Register</button>
+<a href="admin.html" class="text-xs text-gray-600 hover:text-green-400 hidden">Admin Panel</a>
+
+
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="space-y-5">
+      <input type="email" placeholder="Email" class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400" required />
+      <input type="password" placeholder="Password" class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400" required />
+      <button type="submit" class="w-full bg-green-500 hover:bg-green-600 py-3 rounded-lg font-semibold">Login</button>
+      <div class="text-center text-sm text-gray-400">or</div>
+
+      <!-- Google Sign-In -->
+      <button type="button" class="w-full bg-white text-black py-3 rounded-lg flex justify-center items-center gap-3 font-semibold hover:bg-gray-100">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Google_%22G%22_Logo.svg/512px-Google_%22G%22_Logo.svg.png" alt="Google" class="w-5 h-5" />
+        Sign in with Google
+      </button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="space-y-5 hidden">
+      <input type="text" placeholder="Full Name" class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400" required />
+      <input type="email" placeholder="Email" class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400" required />
+      <input type="password" placeholder="Password" class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400" required />
+      <input type="password" placeholder="Confirm Password" class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400" required />
+      <button type="submit" class="w-full bg-green-500 hover:bg-green-600 py-3 rounded-lg font-semibold">Register</button>
+    </form>
+
+  </div>
+</main>
+
+
+  <!-- AOS and Tab Switch JS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800 });
+
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+
+    loginTab.addEventListener('click', () => {
+      loginForm.classList.remove('hidden');
+      registerForm.classList.add('hidden');
+      loginTab.classList.add('active-tab');
+      registerTab.classList.remove('active-tab');
+    });
+
+    registerTab.addEventListener('click', () => {
+      registerForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+      registerTab.classList.add('active-tab');
+      loginTab.classList.remove('active-tab');
+    });
+
+
+
+
+  </script>
+
+</body>
+</html>

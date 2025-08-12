@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Topics Library - Alon Talk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .card:hover {
+      transform: scale(1.03);
+      transition: transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center p-6 bg-gray-800/40 glass shadow-md sticky top-0 z-50">
+    <h1 class="text-3xl font-bold text-green-400">📚 Topics Library</h1>
+    <a href="dashboard.html" class="text-sm text-gray-300 underline hover:text-green-400 transition">Back to Dashboard</a>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6">
+    <!-- Intro -->
+    <section class="text-center mb-10" data-aos="fade-down">
+      <h2 class="text-2xl font-semibold text-green-300 mb-2">Choose a topic to discuss during calls!</h2>
+      <p class="text-gray-400">Use these as prompts during conversations to break the ice or practice fluency.</p>
+    </section>
+
+    <!-- Topics Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- General Topics -->
+      <div class="glass p-6 rounded-xl card" data-aos="fade-up">
+        <h3 class="text-xl font-bold text-yellow-400 mb-2">🌐 General</h3>
+        <ul class="list-disc list-inside text-gray-300 space-y-1 text-sm">
+          <li>Tell me about your hobbies.</li>
+          <li>What’s your typical day like?</li>
+          <li>Describe your hometown.</li>
+          <li>What motivates you?</li>
+          <li>What’s your favorite app and why?</li>
+        </ul>
+      </div>
+
+      <!-- Interview Prep -->
+      <div class="glass p-6 rounded-xl card" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="text-xl font-bold text-blue-400 mb-2">💼 Interview</h3>
+        <ul class="list-disc list-inside text-gray-300 space-y-1 text-sm">
+          <li>Introduce yourself professionally.</li>
+          <li>What are your strengths?</li>
+          <li>Why should we hire you?</li>
+          <li>Describe a challenge you overcame.</li>
+          <li>Where do you see yourself in 5 years?</li>
+        </ul>
+      </div>
+
+      <!-- Debate Topics -->
+      <div class="glass p-6 rounded-xl card" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="text-xl font-bold text-pink-400 mb-2">⚖️ Debate</h3>
+        <ul class="list-disc list-inside text-gray-300 space-y-1 text-sm">
+          <li>Online learning vs Classroom learning</li>
+          <li>Is social media a blessing or a curse?</li>
+          <li>Should uniforms be mandatory?</li>
+          <li>Technology makes life better — agree?</li>
+          <li>Are exams the best way to test skills?</li>
+        </ul>
+      </div>
+
+      <!-- Travel Topics -->
+      <div class="glass p-6 rounded-xl card" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="text-xl font-bold text-purple-400 mb-2">✈️ Travel</h3>
+        <ul class="list-disc list-inside text-gray-300 space-y-1 text-sm">
+          <li>Describe a place you want to visit.</li>
+          <li>What’s your favorite travel memory?</li>
+          <li>Would you rather travel solo or with friends?</li>
+          <li>How does travel change you?</li>
+          <li>What’s the best food you tried while traveling?</li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    AOS.init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alon Talk - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+  <style>
+    body {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 20px rgba(0, 255, 150, 0.3);
+    }
+  </style>
+</head>
+<body class="text-white font-sans">
+
+  <!-- Header -->
+  <header class="p-6 text-center bg-gray-900/80 glass shadow-md sticky top-0 z-50">
+    <h1 class="text-4xl font-extrabold text-green-400 tracking-wide">Alon Talk</h1>
+    <p class="text-gray-300 text-sm mt-1">Empowering your global English journey 🌍</p>
+  </header>
+
+  <!-- Main Section -->
+  <main class="max-w-7xl mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" data-aos="fade-up">
+
+      <a href="login.html" class="glass p-8 rounded-2xl text-center">
+        <h2 class="text-2xl font-semibold text-green-300 mb-2">🔐 Login / Register</h2>
+        <p class="text-gray-200 text-sm">Create or access your account instantly.</p>
+      </a>
+
+      <a href="dashboard.html" class="glass p-8 rounded-2xl text-center">
+        <h2 class="text-2xl font-semibold text-blue-300 mb-2">📊 Dashboard</h2>
+        <p class="text-gray-200 text-sm">View profile, stats, and learning activity.</p>
+      </a>
+
+      <a href="call.html" class="glass p-8 rounded-2xl text-center">
+        <h2 class="text-2xl font-semibold text-yellow-300 mb-2">🎧 Start Talking</h2>
+        <p class="text-gray-200 text-sm">Begin an audio/video call with learners.</p>
+      </a>
+
+      <a href="leaderboard.html" class="glass p-8 rounded-2xl text-center">
+        <h2 class="text-2xl font-semibold text-pink-300 mb-2">🏆 Leaderboard</h2>
+        <p class="text-gray-200 text-sm">See who’s leading the speaking challenge.</p>
+      </a>
+
+      <a href="pricing.html" class="glass p-8 rounded-2xl text-center">
+        <h2 class="text-2xl font-semibold text-purple-300 mb-2">💳 Pricing</h2>
+        <p class="text-gray-200 text-sm">Choose your plan and unlock features.</p>
+      </a>
+
+      <a href="resources.html" class="glass p-8 rounded-2xl text-center">
+        <h2 class="text-2xl font-semibold text-teal-300 mb-2">📚 Resources</h2>
+        <p class="text-gray-200 text-sm">Videos, PDFs, grammar, and vocab tools.</p>
+      </a>
+
+      <a href="admin.html" class="glass p-8 rounded-2xl text-center">
+        <h2 class="text-2xl font-semibold text-red-400 mb-2">🛠 Admin Panel</h2>
+        <p class="text-gray-200 text-sm">Admin access to manage the platform.</p>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-400 text-sm py-6">
+    © 2025 Alon Talk | Developed by Gurukripa Infotech
+  </footer>
+
+  <script>
+    AOS.init();
+  </script>
+</body>
+</html>

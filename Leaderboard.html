@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard - Alon Talk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glow {
+      animation: glow 1.5s infinite ease-in-out;
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 5px #00ff99; }
+      50% { box-shadow: 0 0 20px #00ff99; }
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center p-6 bg-gray-800/40 glass shadow-md sticky top-0 z-50">
+    <h1 class="text-3xl font-bold text-green-400">🏆 Leaderboard</h1>
+    <a href="dashboard.html" class="text-sm text-gray-300 underline hover:text-green-400 transition">Back to Dashboard</a>
+  </header>
+
+  <main class="p-6 max-w-6xl mx-auto">
+
+    <!-- Top Performers -->
+    <section class="glass rounded-xl p-6 mb-10" data-aos="fade-up">
+      <h2 class="text-2xl font-bold text-yellow-400 mb-4">🌟 Top Speakers This Week</h2>
+      <div class="overflow-x-auto">
+        <table class="table-auto w-full text-left">
+          <thead class="text-green-300 border-b border-gray-700">
+            <tr>
+              <th class="py-2">Rank</th>
+              <th class="py-2">Name</th>
+              <th class="py-2">Country</th>
+              <th class="py-2">Minutes Spoken</th>
+              <th class="py-2">Streak</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-300">
+            <tr class="border-b border-gray-800 bg-gray-800 glow">
+              <td class="py-2 font-bold">🥇 1</td>
+              <td class="py-2">Giovanna</td>
+              <td class="py-2">Italy</td>
+              <td class="py-2">1829 mins</td>
+              <td class="py-2">30 Days</td>
+            </tr>
+            <tr class="border-b border-gray-800">
+              <td class="py-2">🥈 2</td>
+              <td class="py-2">Yumiko</td>
+              <td class="py-2">Japan</td>
+              <td class="py-2">1146 mins</td>
+              <td class="py-2">22 Days</td>
+            </tr>
+            <tr class="border-b border-gray-800">
+              <td class="py-2">🥉 3</td>
+              <td class="py-2">George</td>
+              <td class="py-2">Germany</td>
+              <td class="py-2">509 mins</td>
+              <td class="py-2">15 Days</td>
+            </tr>
+            <tr>
+              <td class="py-2">4</td>
+              <td class="py-2">Marie</td>
+              <td class="py-2">France</td>
+              <td class="py-2">94 mins</td>
+              <td class="py-2">7 Days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Leader Tips -->
+    <section class="glass rounded-xl p-6" data-aos="fade-up">
+      <h2 class="text-xl font-semibold text-blue-300 mb-3">🎯 How to Climb the Leaderboard</h2>
+      <ul class="list-disc pl-5 text-gray-300 space-y-2">
+        <li>Speak regularly and keep your streak alive</li>
+        <li>Join more audio/video practice sessions</li>
+        <li>Engage in quality conversations</li>
+        <li>Invite new members and grow your network</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script>
+    AOS.init();
+  </script>
+</body>
+</html>

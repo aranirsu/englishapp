@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alon Talk - Call</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <style>
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 to-black text-white font-sans">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center p-6 bg-gray-800/40 glass shadow-md sticky top-0 z-50">
+    <h1 class="text-2xl font-bold text-green-400">Alon Talk - Live Call</h1>
+    <p class="text-sm text-gray-300">Connected Securely</p>
+  </header>
+
+  <!-- Call Area -->
+  <section class="py-12 px-6 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <video id="localVideo" autoplay muted playsinline class="rounded-xl shadow-lg bg-gray-800"></video>
+      <video id="remoteVideo" autoplay playsinline class="rounded-xl shadow-lg bg-gray-800"></video>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex flex-wrap justify-center gap-4 mt-8">
+      <button id="endCall" class="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-full">❌ End Call</button>
+      <button id="nextCall" class="bg-yellow-500 hover:bg-yellow-600 px-5 py-2 rounded-full">🔁 Next</button>
+      <button id="videoSwitch" class="bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-full">🎥 Switch to Video</button>
+      <button id="report" class="bg-pink-600 hover:bg-pink-700 px-5 py-2 rounded-full">⚠️ Report</button>
+    </div>
+
+    <!-- Prompts Section -->
+    <div class="mt-10 bg-gray-800/40 glass p-6 rounded-xl">
+      <h3 class="text-xl font-bold text-green-300 mb-2">🌍 World Conversation Prompt</h3>
+      <p class="text-gray-300">"What's your dream destination and why?"</p>
+    </div>
+
+    <!-- Admin History (only visible to admin, by class) -->
+    <div class="mt-10 bg-gray-800/40 glass p-6 rounded-xl hidden" id="adminHistory">
+      <h3 class="text-xl font-bold text-yellow-300 mb-2">🕘 Call History</h3>
+      <ul id="callLogs" class="text-gray-300 text-sm space-y-1">
+        <li>User A ↔ User B - 2 mins</li>
+        <li>User C ↔ User D - 5 mins</li>
+        <!-- Sample, dynamic entries if backend adds -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script>
+    const socket = io("http://localhost:3000"); // Update if hosted
+    const localVideo = document.getElementById("localVideo");
+    const remoteVideo = document.getElementById("remoteVideo");
+    const switchBtn = document.getElementById("videoSwitch");
+    const endCall = document.getElementById("endCall");
+    const nextCall = document.getElementById("nextCall");
+    const report = document.getElementById("report");
+
+    let peerConnection;
+    let localStream;
+    let videoEnabled = false;
+
+    const config = {
+      iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+    };
+
+    async function initCall(video = false) {
+      localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: video });
+      localVideo.srcObject = localStream;
+
+      peerConnection = new RTCPeerConnection(config);
+
+      localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+
+      peerConnection.ontrack = (e) => {
+        remoteVideo.srcObject = e.streams[0];
+      };
+
+      peerConnection.onicecandidate = (e) => {
+        if (e.candidate) {
+          socket.emit("ice-candidate", e.candidate);
+        }
+      };
+    }
+
+    socket.emit("join-room");
+
+    socket.on("ready", async () => {
+      const offer = await peerConnection.createOffer();
+      await peerConnection.setLocalDescription(offer);
+      socket.emit("offer", offer);
+    });
+
+    socket.on("offer", async (offer) => {
+      await initCall(videoEnabled);
+      await peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
+      const answer = await peerConnection.createAnswer();
+      await peerConnection.setLocalDescription(answer);
+      socket.emit("answer", answer);
+    });
+
+    socket.on("answer", async (answer) => {
+      await peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
+    });
+
+    socket.on("ice-candidate", async (candidate) => {
+      try {
+        await peerConnection.addIceCandidate(candidate);
+      } catch (e) {
+        console.error(e);
+      }
+    });
+
+    socket.on("disconnect", () => {
+      alert("User left. You'll be redirected.");
+      location.reload();
+    });
+
+    endCall.onclick = () => {
+      if (peerConnection) peerConnection.close();
+      socket.disconnect();
+      window.location.href = "/";
+    };
+
+    nextCall.onclick = () => {
+      location.reload();
+    };
+
+    switchBtn.onclick = async () => {
+      videoEnabled = true;
+      await initCall(true);
+    };
+
+    report.onclick = () => {
+      alert("Reported! Admin will review this call.");
+    };
+
+    initCall();
+  </script>
+
+</body>
+</html>

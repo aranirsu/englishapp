@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alon Talk - Social Language App</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS (Animate on Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .custom-img {
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(0, 255, 150, 0.2);
+      transition: all 0.3s ease;
+      object-fit: cover;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .custom-img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 30px rgba(0, 255, 150, 0.4);
+    }
+
+    .neon-btn {
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px #22c55e, 0 0 20px #22c55e;
+    }
+
+    .neon-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #22c55e, 0 0 40px #22c55e;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 to-black text-white font-sans">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center p-6 bg-gray-800/40 glass shadow-md">
+    <h1 class="text-3xl font-bold text-green-400">Alon Talk</h1>
+    <body style="font-family: Arial, sans-serif; background-color: #0d1117; color: white; text-align: center; padding: 50px;">
+   
+
+    <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 30px;">
+        <a href="admin/admin.html" class="nav-btn">Admin</a>
+        
+        <a href="Leaderboard.html" class="nav-btn">Leaderboard</a>
+       
+        <a href="profile.html" class="nav-btn">Profile</a>
+        <a href="resources.html" class="nav-btn">Resources</a>
+        
+        <a href="talk.html" class="nav-btn">Talk</a>
+        <a href="topics.html" class="nav-btn">Topics</a>
+       
+    </div>
+
+    <style>
+        .nav-btn {
+            background: #32723f;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        .nav-btn:hover {
+            background: #13b430;
+        }
+    </style>
+    <section>
+     <a href="login.html">
+    <button class="bg-green-500 hover:bg-green-600 px-6 py-3 text-black font-semibold rounded-full neon-btn">
+      Login
+    </button> </a>
+
+    
+    </section>
+    
+  </header>
+
+  <!-- Hero Section -->
+  <section class="text-center py-16 px-6" data-aos="fade-up">
+    <h2 class="text-4xl font-bold text-green-300 mb-4">Social App for Language Learning</h2>
+    <p class="text-lg text-gray-300 max-w-2xl mx-auto mb-6">
+      A Social-EdTech platform using Deep Tech for Peer-to-Peer English education by creating a virtual network of global learners.
+    </p>
+    <a href="talk.html">
+    <button class="bg-green-500 hover:bg-green-600 px-6 py-3 text-black font-semibold rounded-full neon-btn">
+      Talk To Stranger
+    </button> </a>
+  </section>
+
+
+
+
+
+  <!-- Features Section -->
+  <section class="py-16 px-6 bg-gray-950" data-aos="fade-up">
+    <h3 class="text-3xl font-bold text-center mb-12 text-green-400">Features You Will Love</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+      <div class="glass p-6 rounded-xl text-center shadow hover:shadow-green-500/30">
+        <h4 class="text-xl font-bold mb-2 text-white">✅ Simple</h4>
+        <p class="text-gray-300">Get One-Click-Connection with people worldwide to practice spoken English.</p>
+      </div>
+      <div class="glass p-6 rounded-xl text-center shadow hover:shadow-green-500/30">
+        <h4 class="text-xl font-bold mb-2 text-white">🚀 Superior</h4>
+        <p class="text-gray-300">High-quality audio/video calls & always connects you with good users.</p>
+      </div>
+      <div class="glass p-6 rounded-xl text-center shadow hover:shadow-green-500/30">
+        <h4 class="text-xl font-bold mb-2 text-white">🔒 Secure</h4>
+        <p class="text-gray-300">No real name, mobile number or identity needed on the platform.</p>
+      </div>
+      <div class="glass p-6 rounded-xl text-center shadow hover:shadow-green-500/30">
+        <h4 class="text-xl font-bold mb-2 text-white">🌍 Social</h4>
+        <p class="text-gray-300">Connect with people from diverse cultures and professions globally.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- One-Click Communication -->
+  <section class="py-16 px-6 grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto" data-aos="fade-up">
+    <img src="https://dhurina.net/en/wp-content/uploads/2022/04/english-speaking-course.jpeg" class="custom-img" />
+    <div>
+      <h3 class="text-2xl font-bold text-green-400 mb-4">Communicate with ease</h3>
+      <p class="text-gray-300">
+        One-Click connection to find English partners from all over the world. With Alon Talk, you're never alone in your learning journey.
+      </p>
+    </div>
+  </section>
+
+  <!-- Live Expert Calls -->
+  <section class="py-16 px-6 grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto" data-aos="fade-right">
+    <div>
+      <h3 class="text-2xl font-bold text-green-400 mb-4">Talk with Live English Experts</h3>
+      <p class="text-gray-300">
+        Become fluent faster through one-on-one audio/video calls tailored to your goals. Choose friendly experts to guide your progress.
+      </p>
+    </div>
+    <img src="https://dhurina.net/en/wp-content/uploads/2022/04/english-speaking-course.jpeg" class="custom-img" />
+  </section>
+
+  <!-- Free Lessons -->
+  <section class="py-16 px-6 grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto" data-aos="fade-left">
+    <img src="https://dhurina.net/en/wp-content/uploads/2022/04/english-speaking-course.jpeg" class="custom-img" />
+    <div>
+      <h3 class="text-2xl font-bold text-green-400 mb-4">100% Free Lessons</h3>
+      <p class="text-gray-300">
+        Learn Personality Development, Interview Preparation and Language Skills through powerful video lessons and activities.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pronunciation Analysis -->
+  <section class="py-16 px-6 grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto" data-aos="fade-up">
+    <div>
+      <h3 class="text-2xl font-bold text-green-400 mb-4">Improve Your Pronunciation</h3>
+      <p class="text-gray-300">
+        Get AI-powered feedback with voice recognition. Practice difficult sounds, receive ratings, and improve clarity in your speech.
+      </p>
+    </div>
+    <img src="https://dhurina.net/en/wp-content/uploads/2022/04/english-speaking-course.jpeg" class="custom-img" />
+  </section>
+<!-- Join the Community - Banner Style Slider -->
+<section class="py-16 px-4 text-center bg-gray-900" data-aos="fade-up">
+  <h3 class="text-3xl font-bold text-green-400 mb-4">Join the Community</h3>
+  <p class="text-lg text-gray-300 max-w-3xl mx-auto mb-8">
+    Fun conversations can turn into global friendships. Send friend requests, voice/video call, and stay connected anytime, anywhere.
+  </p>
+
+  <div class="relative overflow-hidden rounded-xl shadow-xl max-w-7xl mx-auto" style="height: 300px;">
+    <div id="communitySlider" class="flex transition-transform duration-1000 ease-in-out h-full">
+      <img src="https://img.freepik.com/free-vector/online-english-tutorial_52683-37860.jpg" class="w-full flex-shrink-0 object-cover banner-img" />
+      <img src="https://thumbs.dreamstime.com/b/studying-foreign-language-online-concept-flat-cartoon-design-web-banner-people-learning-english-french-german-course-365095747.jpg" class="w-full flex-shrink-0 object-cover banner-img" />
+      <img src="https://img.freepik.com/free-vector/language-learning-online-education-concept_23-2148723077.jpg" class="w-full flex-shrink-0 object-cover banner-img" />
+      <img src="https://img.freepik.com/free-vector/video-call-concept-illustration_114360-4765.jpg" class="w-full flex-shrink-0 object-cover banner-img" />
+    </div>
+  </div>
+</section>
+
+
+
+<section class="py-20 px-6 bg-gray-900" id="testimonials">
+  <h2 class="text-3xl font-bold text-center text-green-400 mb-12" data-aos="fade-up">What Our Members Say</h2>
+
+  <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+
+    <!-- Testimonial Card -->
+    <div class="glass p-6 rounded-xl shadow-lg text-white" data-aos="fade-up">
+      <p class="text-sm text-gray-300 italic">"Speaking club paves a way to put your English learning into practice. As you interact with people from different cultures, it helps in..."</p>
+      <div class="mt-4">
+        <h4 class="text-lg font-bold text-green-300">Sushmitha</h4>
+        <p class="text-sm text-gray-400">72 meetings — India</p>
+      </div>
+    </div>
+
+    <div class="glass p-6 rounded-xl shadow-lg text-white" data-aos="fade-up" data-aos-delay="100">
+      <p class="text-sm text-gray-300 italic">"The Speaking Club is an amazing, safe and cheap way to “travel” around the world without leaving my home and job..."</p>
+      <div class="mt-4">
+        <h4 class="text-lg font-bold text-green-300">Antonella</h4>
+        <p class="text-sm text-gray-400">558 meetings — Italy</p>
+      </div>
+    </div>
+
+    <div class="glass p-6 rounded-xl shadow-lg text-white" data-aos="fade-up" data-aos-delay="200">
+      <p class="text-sm text-gray-300 italic">"I highly recommend this platform. I believe my level has improved so much by practicing here..."</p>
+      <div class="mt-4">
+        <h4 class="text-lg font-bold text-green-300">Manal</h4>
+        <p class="text-sm text-gray-400">347 meetings — Egypt</p>
+      </div>
+    </div>
+
+    <!-- Add more cards like below -->
+    <div class="glass p-6 rounded-xl shadow-lg text-white" data-aos="fade-up">
+      <p class="text-sm text-gray-300 italic">"This club is the best. I've been here for 3 years. I advise everyone around the world to join."</p>
+      <div class="mt-4">
+        <h4 class="text-lg font-bold text-green-300">Serhan</h4>
+        <p class="text-sm text-gray-400">88 meetings — Turkey</p>
+      </div>
+    </div>
+
+    <div class="glass p-6 rounded-xl shadow-lg text-white" data-aos="fade-up">
+      <p class="text-sm text-gray-300 italic">"One of the best ways to boost speaking skills. It really helps if you haven’t had enough speaking practice before."</p>
+      <div class="mt-4">
+        <h4 class="text-lg font-bold text-green-300">Pavlo</h4>
+        <p class="text-sm text-gray-400">634 meetings — Ukraine</p>
+      </div>
+    </div>
+
+    <div class="glass p-6 rounded-xl shadow-lg text-white" data-aos="fade-up">
+      <p class="text-sm text-gray-300 italic">"Improving my English while having fun and meeting amazing people from all over the world!"</p>
+      <div class="mt-4">
+        <h4 class="text-lg font-bold text-green-300">Giovanna</h4>
+        <p class="text-sm text-gray-400">1829 meetings — Italy</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+ <footer class="bg-gray-950 text-gray-400 text-sm py-10 px-6">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-10">
+
+    <!-- About -->
+    <div>
+      <img src="https://via.placeholder.com/100x50?text=Logo" alt="Speaking Club Logo" class="mb-3">
+      <p>
+        Discover the joy of language through conversation. Join our global community to practice, learn, and achieve fluency.
+      </p>
+    </div>
+
+    <!-- Navigation -->
+    <div>
+      <h4 class="font-bold text-white mb-3">Our Site</h4>
+      <ul class="space-y-1">
+        <li><a href="#" class="hover:text-green-400">Home</a></li>
+        <li><a href="#" class="hover:text-green-400">Timetable</a></li>
+        <li><a href="#" class="hover:text-green-400">Find a Partner</a></li>
+        <li><a href="#" class="hover:text-green-400">Features</a></li>
+      </ul>
+    </div>
+
+    <!-- Info -->
+    <div>
+      <h4 class="font-bold text-white mb-3">Information</h4>
+      <ul class="space-y-1">
+        <li><a href="#" class="hover:text-green-400">Getting Started</a></li>
+        <li><a href="#" class="hover:text-green-400">Exchange Program</a></li>
+        <li><a href="#" class="hover:text-green-400">About Us</a></li>
+        <li><a href="#" class="hover:text-green-400">FAQ</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h4 class="font-bold text-white mb-3">Customer Service</h4>
+      <ul class="space-y-1">
+        <li><a href="#" class="hover:text-green-400">Contact Us</a></li>
+        <li><a href="#" class="hover:text-green-400">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-green-400">Terms & Conditions</a></li>
+      </ul>
+      <div class="mt-4 flex gap-4 text-xl">
+        <a href="#" class="hover:text-white">📺</a>
+        <a href="#" class="hover:text-white">📘</a>
+        <a href="#" class="hover:text-white">📸</a>
+        <a href="#" class="hover:text-white">💼</a>
+      </div>
+      <p class="mt-4 text-xs text-gray-500">Developed by Ilhom</p>
+    </div>
+  </div>
+
+  <div class="text-center text-xs text-gray-500 mt-10 border-t border-gray-700 pt-4">
+    © 2018–2025 Speaking Club. All rights reserved.
+  </div>
+</footer>
+
+  <!-- Init AOS -->
+  <script>
+  AOS.init({ duration: 1000, once: true });
+
+  // Auto-slide for Join the Community carousel
+  let currentSlide = 0;
+  const slider = document.getElementById('communitySlider');
+  const totalSlides = slider.children.length;
+
+  setInterval(() => {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+  }, 5000); // 5 seconds
+
+  
+</script>
+
+</body>
+</html>
